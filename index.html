@@ -1,657 +1,777 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel Bistro — Saindo do forno em breve</title>
-  
+  <title>Pixel Bistro — Grandes jogos merecem um lugar à mesa.</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Silkscreen (Pixel) + Plus Jakarta Sans (Clean Geometric Sans) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script>
+    /* Configura a paleta de cores e fontes principais no Tailwind */
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F7F6F2',
-            cream: '#EFECE6',
-            espresso: '#383028',
-            periwinkle: '#645CE8',
-            kelly: '#169C4B',
-            olive: '#6B7843',
-            butter: '#F6C945',
-            terracotta: '#D65A31'
+            cream: '#f7f5ee',
+            paper: '#f7f5ee',
+            surface: '#efeae0',
+            ink: '#181615',
+            espresso: '#181615',
+            periwinkle: '#5e5ce6',
+            kelly: '#1c9945',
+            olive: '#697335'
           },
           fontFamily: {
-            pixel: ['"Silkscreen"', 'monospace'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
           },
           boxShadow: {
-            'retro': '4px 4px 0px #383028',
-            'retro-sm': '2px 2px 0px #383028',
+            retro: '4px 4px 0px #181615',
+            retroSm: '2px 2px 0px #181615',
+            retroLg: '6px 6px 0px #181615'
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
-    body {
-      background-color: #F7F6F2;
-      color: #383028;
+    /* Estilos base e prevenção de rolagem horizontal */
+    html, body {
+      background-color: #f7f5ee;
+      color: #181615;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
-    /* Subtle Diagonal Picnic Tablecloth Plaid Overlay */
-    .bg-gingham {
-      background-color: #F7F6F2;
-      background-image:
-        repeating-linear-gradient(
-          45deg,
-          rgba(56, 48, 40, 0.032) 0px,
-          rgba(56, 48, 40, 0.032) 34px,
-          transparent 34px,
-          transparent 68px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(56, 48, 40, 0.032) 0px,
-          rgba(56, 48, 40, 0.032) 34px,
-          transparent 34px,
-          transparent 68px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          rgba(56, 48, 40, 0.012) 0px,
-          rgba(56, 48, 40, 0.012) 1px,
-          transparent 1px,
-          transparent 3px
-        );
+    h1, h2, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
     }
 
-    /* Full-Width 2-Row Pixel Checkerboard Borders */
-    .checker-purple {
-      height: 32px;
-      width: 100%;
-      background-color: #F7F6F2;
-      background-image:
-        linear-gradient(45deg, #645CE8 25%, transparent 25%),
-        linear-gradient(-45deg, #645CE8 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #645CE8 75%),
-        linear-gradient(-45deg, transparent 75%, #645CE8 75%);
-      background-size: 32px 32px;
-      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
-      image-rendering: pixelated;
+    /* Faixa quadriculada contínua de 2 linhas */
+    .checker-strip {
+      display: grid;
+      grid-template-rows: repeat(2, 14px);
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 28px;
+      overflow: hidden;
+      user-select: none;
     }
 
-    .checker-green {
-      height: 32px;
-      width: 100%;
-      background-color: #F7F6F2;
-      background-image:
-        linear-gradient(45deg, #169C4B 25%, transparent 25%),
-        linear-gradient(-45deg, #169C4B 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #169C4B 75%),
-        linear-gradient(-45deg, transparent 75%, #169C4B 75%);
-      background-size: 32px 32px;
-      background-position: 0 0, 0 16px, 16px -16px, -16px 0;
-      image-rendering: pixelated;
+    .checker-cell {
+      width: 14px;
+      height: 14px;
+      flex: none;
     }
 
-    /* Tactile Retro Button */
+    .checker-cell.is-periwinkle { background-color: #5e5ce6; }
+    .checker-cell.is-kelly { background-color: #1c9945; }
+    .checker-cell.is-cream { background-color: #f7f5ee; }
+    .checker-cell.is-dark { background-color: #181615; }
+
+    /* Animação de glitch na logo e badge */
+    @keyframes logoGlitch {
+      0%, 88%, 100% {
+        transform: translate(0, 0) skewX(0deg);
+        text-shadow: none;
+      }
+      90% {
+        transform: translate(-2px, 1px) skewX(-3deg);
+        text-shadow: 2px 0 #5e5ce6, -2px 0 #1c9945;
+      }
+      92% {
+        transform: translate(2px, -1px) skewX(3deg);
+        text-shadow: -2px 0 #5e5ce6, 2px 0 #1c9945;
+      }
+      94% {
+        transform: translate(-1px, -1px) skewX(0deg);
+        text-shadow: 1px 0 #1c9945, -1px 0 #5e5ce6;
+      }
+      96% {
+        transform: translate(1px, 1px) skewX(0deg);
+        text-shadow: none;
+      }
+    }
+
+    /* Movimento sutil dos quadrados roxo e verde */
+    @keyframes squarePulsePurple {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate(2px, -3px) rotate(6deg) scale(1.08);
+      }
+    }
+
+    @keyframes squarePulseGreen {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translate(-2px, 3px) rotate(-6deg) scale(1.08);
+      }
+    }
+
+    .logo-glitch {
+      animation: logoGlitch 4.2s infinite;
+    }
+
+    .header-inert:hover .logo-glitch {
+      animation: logoGlitch 0.9s infinite;
+    }
+
+    .pixel-sq-purple {
+      animation: squarePulsePurple 2.8s ease-in-out infinite;
+    }
+
+    .pixel-sq-green {
+      animation: squarePulseGreen 3.1s ease-in-out infinite;
+    }
+
+    /* Botões táteis com deslocamento rígido */
     .btn-retro {
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
     }
     .btn-retro:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #383028;
+      box-shadow: 6px 6px 0px #181615;
     }
     .btn-retro:active {
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #383028;
+      box-shadow: 2px 2px 0px #181615;
     }
 
-    /* Subtle Pencil Float */
-    @keyframes pencilFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(3deg); }
+    /* Reatividade apenas no hover para itens inertes da barra superior */
+    .header-inert {
+      transition: transform 0.14s ease, color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    .animate-pencil {
-      animation: pencilFloat 3s ease-in-out infinite;
+    .header-inert-link:hover {
+      color: #5e5ce6;
+      transform: translateY(-1px);
+    }
+    .header-inert-badge:hover {
+      background-color: rgba(28, 153, 69, 0.24);
+      border-color: #1c9945;
+      transform: translateY(-1px);
+    }
+    .header-inert-login:hover {
+      background-color: #1c9945;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #181615;
     }
 
-    /* Ticket Pop Animation */
-    @keyframes ticketPop {
-      0% { transform: scale(0.92); opacity: 0; }
-      70% { transform: scale(1.03); opacity: 1; }
+    .dish-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dish-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0px #181615;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .animate-ticket {
-      animation: ticketPop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
-    }
-
-    /* Logo Glitch Effect (0.55s One-Shot on Hover) */
-    .glitch-target.is-glitching {
-      animation: glitch-burst 0.55s cubic-bezier(.25, .46, .45, .94) 1 forwards;
-    }
-
-    @keyframes glitch-burst {
-      0% {
-        transform: translate(0, 0);
-        text-shadow: none;
-      }
-      15% {
-        transform: translate(-3px, 2px);
-        text-shadow: 4px -2px 0px #645CE8, -4px 2px 0px #169C4B;
-      }
-      35% {
-        transform: translate(3px, -2px);
-        text-shadow: -4px -2px 0px #F6C945, 3px 2px 0px #645CE8;
-      }
-      55% {
-        transform: translate(-2px, 1px);
-        text-shadow: 2px 3px 0px #169C4B, -2px -3px 0px #F6C945;
-      }
-      75% {
-        transform: translate(2px, -1px);
-        text-shadow: -3px 1px 0px #645CE8, 3px -1px 0px #169C4B;
-      }
-      100% {
-        transform: translate(0, 0);
-        text-shadow: none;
-      }
-    }
-
-    .pixel-art {
-      image-rendering: pixelated;
-      shape-rendering: crispEdges;
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
     }
   </style>
 </head>
-<body class="bg-gingham min-h-screen flex flex-col justify-between selection:bg-periwinkle selection:text-white overflow-x-hidden">
+<body class="bg-cream text-ink min-h-screen flex flex-col justify-between selection:bg-periwinkle selection:text-white">
 
-  <!-- TOP PERIWINKLE PURPLE 2-ROW CHECKERBOARD BORDER -->
+  <!-- TOPO + NAVEGAÇÃO (REATIVA NO HOVER, SEM NAVEGAÇÃO/ROLAGEM) -->
   <header class="w-full">
-    <div class="checker-purple" aria-hidden="true"></div>
-    
-    <!-- Minimal Corner Pill Bar -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between">
-      <div class="inline-flex items-center gap-2 bg-white/95 border-2 border-espresso rounded-full px-3.5 py-1 shadow-retro-sm">
-        <span class="w-2.5 h-2.5 rounded-full bg-kelly animate-pulse"></span>
-        <span class="font-pixel text-[11px] sm:text-xs text-espresso tracking-wide uppercase" data-i18n="top_badge">Saindo do forno</span>
-      </div>
+    <div id="topCheckerStrip" class="checker-strip" aria-hidden="true"></div>
 
-      <!-- Subtle PT / EN Toggle -->
-      <button 
-        id="langToggleBtn"
-        type="button"
-        aria-label="Alternar idioma / Switch language"
-        class="flex items-center bg-white border-2 border-espresso rounded-lg p-0.5 shadow-retro-sm text-[11px] font-pixel cursor-pointer select-none"
-      >
-        <span id="langPtBadge" class="px-2 py-0.5 rounded bg-espresso text-paper transition-colors">PT</span>
-        <span id="langEnBadge" class="px-2 py-0.5 rounded text-espresso transition-colors">EN</span>
-      </button>
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-4">
+      <nav id="topNav" aria-label="Navegação superior" class="bg-cream border-2 border-ink rounded-2xl px-4 sm:px-5 py-2.5 shadow-retro flex items-center justify-between gap-4">
+        <div class="flex items-center gap-5 lg:gap-7 min-w-0">
+          <a href="#inicio" data-inert="true" tabindex="-1" class="header-inert header-inert-link inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 cursor-default">
+            <span class="relative w-9 h-9 rounded-full bg-kelly text-white border-2 border-ink flex items-center justify-center shadow-retroSm shrink-0">
+              <span class="pixel-sq-purple w-2 h-2 bg-periwinkle border border-ink rounded-[2px] absolute -top-1 -left-1" aria-hidden="true"></span>
+              <span class="pixel-sq-green w-2 h-2 bg-kelly border border-ink rounded-[2px] absolute -bottom-1 -right-1" aria-hidden="true"></span>
+              <svg class="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17a7 7 0 0114 0M12 7v3M10 7h4"></path>
+              </svg>
+            </span>
+            <span class="leading-none logo-glitch">
+              <span class="block font-display text-xs sm:text-sm font-bold tracking-tight uppercase">PIXEL</span>
+              <span class="block font-sans font-extrabold text-xs sm:text-sm tracking-tight -mt-0.5">Bistro</span>
+            </span>
+          </a>
+
+          <div class="hidden lg:flex items-center gap-5 shrink-0">
+            <a href="#inicio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink underline underline-offset-4 text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>🏠</span><span>Início</span>
+            </a>
+            <a href="#cardapio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>🍽️</span><span>Cardápio</span>
+            </a>
+            <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>📚</span><span>Biblioteca</span>
+            </a>
+            <a href="#bastidores" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>🍳</span><span>Bastidores</span>
+            </a>
+            <a href="#sobre" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>📖</span><span>Sobre nós</span>
+            </a>
+            <a href="#rodape" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+              <span>💬</span><span>Suporte</span>
+            </a>
+            <span data-inert="true" class="header-inert header-inert-badge px-2.5 py-1 rounded-full bg-kelly/15 border border-ink text-ink text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default select-none">
+              <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly border border-ink inline-block"></span>
+              <span>Site em construção</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link px-2 py-1 text-xs font-bold text-ink whitespace-nowrap shrink-0 cursor-default">Criar conta</a>
+          <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-login px-3.5 py-1.5 rounded-xl bg-periwinkle text-white border-2 border-ink shadow-retroSm text-xs font-bold whitespace-nowrap shrink-0 cursor-default">Entrar</a>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <!-- CENTERPIECE COMPOSITION -->
-  <main class="flex-grow flex items-center justify-center px-4 sm:px-8 py-5 sm:py-6">
-    <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="inicio" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
 
-      <!-- Logo + Floating Olive Note Card Wrapper -->
-      <div class="relative w-full flex flex-col lg:flex-row items-center justify-center mb-5 sm:mb-6">
-
-        <!-- Centered Stacked Wordmark -->
-        <div id="logoGlitchTrigger" class="relative inline-flex flex-col items-center cursor-pointer select-none">
-          <div id="logoGlitchTarget" class="glitch-target text-center">
-            <h1 class="leading-[0.86] text-espresso">
-              <span class="block font-pixel text-5xl sm:text-7xl md:text-[5.5rem] tracking-tight uppercase">PIXEL</span>
-              <span class="block font-sans font-extrabold text-5xl sm:text-7xl md:text-[5.3rem] tracking-tight -mt-1">Bistro</span>
-            </h1>
-          </div>
-        </div>
-
-        <!-- Olive Note Card + Diagonal Pixel Pencil -->
-        <div class="mt-7 lg:mt-0 lg:absolute lg:right-0 xl:right-4 lg:top-1/2 lg:-translate-y-1/2 max-w-[285px] sm:max-w-[300px] z-10">
-          <div class="relative bg-olive text-paper rounded-xl border-2 border-espresso px-4 py-3.5 shadow-retro">
-            
-            <!-- Cute Yellow/Pink Pixel Pencil with Blue Squiggle Line -->
-            <div class="absolute -top-9 right-3 animate-pencil pointer-events-none" aria-hidden="true">
-              <svg width="46" height="42" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" class="pixel-art">
-                <path d="M4 19C7 18 9 20 12 19C15 18 17 20 20 19" stroke="#645CE8" stroke-width="1.3" stroke-linecap="round"/>
-                <g transform="rotate(-42 12 10)">
-                  <rect x="16" y="7" width="3" height="4" fill="#F28B9E" stroke="#383028" stroke-width="1"/>
-                  <rect x="14" y="7" width="2" height="4" fill="#D4D2CC" stroke="#383028" stroke-width="1"/>
-                  <rect x="6" y="7" width="8" height="4" fill="#F6C945" stroke="#383028" stroke-width="1"/>
-                  <polygon points="6,7 2,9 6,11" fill="#E8C396" stroke="#383028" stroke-width="1"/>
-                  <polygon points="3.5,8.2 1.8,9 3.5,9.8" fill="#383028"/>
-                </g>
-              </svg>
-            </div>
-
-            <p class="text-xs leading-relaxed font-medium text-center">
-              <span data-i18n="note_part1">A identidade visual do Pixel Bistro contará com </span>
-              <strong class="font-extrabold text-white" data-i18n="note_bold">artes originais comissionadas de artistas brasileiros</strong><span data-i18n="note_part2">, criadas especialmente para o projeto.</span>
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Headline & Subtitle -->
-      <div class="text-center max-w-2xl space-y-1.5 mb-4 sm:mb-5">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-espresso tracking-tight leading-tight" data-i18n="headline">
-          Estamos preparando algo especial.
-        </h2>
-        <p class="text-sm sm:text-base md:text-lg text-espresso/85 font-medium" data-i18n="subtitle">
-          Uma nova maneira de descobrir grandes jogos está chegando ao Brasil.
-        </p>
-      </div>
-
-      <!-- Bold Yellow "EM CONSTRUÇÃO!" Banner with Red Pixel Arrows -->
-      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-3">
-        <!-- Left Red Pixel Chevron -->
-        <svg class="w-5 h-7 sm:w-6 sm:h-8 shrink-0 pixel-art" viewBox="0 0 8 12" fill="none" aria-hidden="true">
-          <rect x="0" y="0" width="3" height="3" fill="#D64545"/>
-          <rect x="3" y="3" width="3" height="3" fill="#D64545"/>
-          <rect x="5" y="4.5" width="3" height="3" fill="#D64545"/>
-          <rect x="3" y="6" width="3" height="3" fill="#D64545"/>
-          <rect x="0" y="9" width="3" height="3" fill="#D64545"/>
-        </svg>
-
-        <div class="bg-butter border-[2.5px] border-espresso rounded-xl px-6 sm:px-10 py-2.5 sm:py-3 shadow-retro">
-          <span class="font-pixel text-lg sm:text-2xl md:text-[1.7rem] font-bold text-espresso tracking-wider uppercase" data-i18n="construction_banner">
-            EM CONSTRUÇÃO!
-          </span>
-        </div>
-
-        <!-- Right Red Pixel Chevron -->
-        <svg class="w-5 h-7 sm:w-6 sm:h-8 shrink-0 pixel-art" viewBox="0 0 8 12" fill="none" aria-hidden="true">
-          <rect x="5" y="0" width="3" height="3" fill="#D64545"/>
-          <rect x="2" y="3" width="3" height="3" fill="#D64545"/>
-          <rect x="0" y="4.5" width="3" height="3" fill="#D64545"/>
-          <rect x="2" y="6" width="3" height="3" fill="#D64545"/>
-          <rect x="5" y="9" width="3" height="3" fill="#D64545"/>
-        </svg>
-      </div>
-
-      <!-- Tagline below construction banner -->
-      <p class="text-sm sm:text-base font-bold text-espresso/90 mb-5 sm:mb-6 text-center" data-i18n="tagline">
-        Grandes jogos merecem um lugar à mesa.
-      </p>
-
-      <!-- Compact, Tactile Waitlist Box -->
-      <div class="w-full max-w-lg">
-        <div id="waitlistCard" class="bg-paper/95 border-2 border-espresso rounded-2xl p-4 sm:p-5 shadow-retro">
-          
-          <div class="text-center mb-3">
-            <h3 class="text-base sm:text-lg font-extrabold text-espresso" data-i18n="waitlist_title">
-              Quer acompanhar a inauguração?
-            </h3>
-            <p class="text-xs sm:text-sm text-espresso/75 font-medium" data-i18n="waitlist_subtitle">
-              Receba novidades sobre nossa primeira edição.
-            </p>
-          </div>
-
-          <form id="waitlistForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
-            
-            <!-- CHAVE DO WEB3FORMS -->
-            <input type="hidden" name="access_key" value="08dc7ec4-aeb6-417f-a13f-fe4bdb6892bf">
-            
-            <!-- Campos dinâmicos atualizados pelo botão selecionado -->
-            <input type="hidden" name="perfil_interesse" id="inputPerfil" value="Quero receber novidades (Player)">
-            <input type="hidden" name="subject" id="inputSubject" value="Novo cadastro na Waitlist (Player) — Pixel Bistro">
-
-            <!-- Email Input + Submit Button -->
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <div class="relative flex-grow">
-                <span class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-periwinkle">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </span>
-                <label for="emailInput" class="sr-only">E-mail</label>
-                <input 
-                  id="emailInput"
-                  name="email"
-                  type="email" 
-                  required
-                  placeholder="Seu melhor e-mail"
-                  data-i18n-placeholder="email_placeholder"
-                  class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white border-2 border-espresso text-espresso placeholder:text-espresso/45 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-periwinkle"
-                />
-              </div>
-              <button 
-                type="submit"
-                id="submitBtn"
-                class="btn-retro shrink-0 bg-periwinkle text-white font-bold text-sm px-5 py-2.5 rounded-xl border-2 border-espresso shadow-retro-sm cursor-pointer"
-                data-i18n="btn_notify"
-              >
-                Acompanhe de perto
-              </button>
-            </div>
-
-            <!-- Lightweight Role Toggle Chips -->
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5" role="radiogroup" aria-label="Perfil de interesse">
-              <button 
-                type="button"
-                id="rolePlayerBtn"
-                onclick="setRole('player')"
-                class="px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-espresso text-paper transition-colors cursor-pointer"
-                data-i18n="chip_player"
-              >
-                🎮 Quero receber novidades
-              </button>
-              <button 
-                type="button"
-                id="roleCreatorBtn"
-                onclick="setRole('creator')"
-                class="px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-white text-espresso hover:bg-cream transition-colors cursor-pointer"
-                data-i18n="chip_creator"
-              >
-                ✏️ Quero trabalhar com você
-              </button>
-            </div>
-          </form>
-
-          <!-- Confirmation Stamp State -->
-          <div id="confirmationStamp" class="hidden animate-ticket text-center py-2 space-y-2">
-            <div class="inline-flex items-center gap-2 bg-kelly text-white font-pixel text-xs px-3.5 py-1.5 rounded-lg border-2 border-espresso shadow-retro-sm">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="pixel-art" aria-hidden="true">
-                <rect x="2" y="4" width="12" height="8" fill="#F6C945" stroke="#383028" stroke-width="1.5"/>
-                <rect x="6" y="7" width="4" height="2" fill="#383028"/>
-              </svg>
-              <span data-i18n="stamp_title">Lugar reservado na mesa!</span>
-            </div>
-            <p id="confirmationMsg" class="text-xs sm:text-sm text-espresso/85 font-medium"></p>
-            <button 
-              type="button" 
-              onclick="resetWaitlist()" 
-              class="text-[11px] font-pixel underline text-periwinkle hover:text-espresso cursor-pointer"
-              data-i18n="btn_another"
-            >
-              Cadastrar outro e-mail
-            </button>
-          </div>
-
-          <!-- Inline Status Message Box (Substitui alert) -->
-          <div id="formErrorBox" class="hidden mt-3 text-center text-xs font-bold text-terracotta bg-white border-2 border-espresso rounded-xl px-3 py-2 shadow-retro-sm"></div>
-
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- BOTTOM BAR -->
-  <footer class="w-full">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-espresso/85">
-      
-      <!-- Contact Email Badge + Audience Label -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center bg-white/95 border-2 border-espresso rounded-xl shadow-retro-sm overflow-hidden">
-          <a 
-            href="mailto:partners@pixelbistro.com.br" 
-            title="Enviar e-mail para partners@pixelbistro.com.br"
-            class="px-3 py-1.5 font-bold text-espresso hover:text-periwinkle transition-colors flex items-center gap-1.5"
+    <!-- HERO -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2">
+      <div class="lg:col-span-5 space-y-5 text-left">
+        <!-- Botões funcionais de Pitch Deck acima do selo "Saindo do forno" -->
+        <div class="flex flex-wrap items-center gap-3 pb-1">
+          <a
+            href="https://pixelbistro.com.br/pitch-deck-ptbr.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-retro inline-flex items-center gap-2 bg-kelly text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-ink shadow-retroSm whitespace-nowrap"
           >
-            <svg class="w-4 h-4 shrink-0 text-periwinkle" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <span>partners@pixelbistro.com.br</span>
+            <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block" aria-hidden="true"></span>
+            <span>Pitch Deck BR</span>
+            <span aria-hidden="true">↗</span>
           </a>
-          <button 
-            type="button"
-            id="copyEmailBtn"
-            onclick="copyContactEmail()"
-            aria-label="Copiar e-mail partners@pixelbistro.com.br"
-            class="px-2.5 py-1.5 bg-cream hover:bg-butter border-l-2 border-espresso font-pixel text-[10px] sm:text-[11px] text-espresso transition-colors cursor-pointer flex items-center gap-1"
+
+          <a
+            href="https://pixelbistro.com.br/pitch-deck-eng.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-retro inline-flex items-center gap-2 bg-periwinkle text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-ink shadow-retroSm whitespace-nowrap"
           >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-            <span id="copyEmailLabel" data-i18n="btn_copy">Copiar</span>
+            <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly border border-ink inline-block" aria-hidden="true"></span>
+            <span>Pitch Deck ENG</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2 bg-white border-2 border-ink rounded-full px-3 py-1 shadow-retroSm whitespace-nowrap">
+          <span class="pixel-sq-green w-2.5 h-2.5 rounded-[2px] bg-kelly border border-ink inline-block"></span>
+          <span class="font-display text-[11px] font-bold uppercase tracking-wide logo-glitch">Saindo do forno</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-ink tracking-tight leading-[1.1]">
+          Grandes jogos merecem um lugar à mesa.
+        </h1>
+
+        <p class="text-sm sm:text-base text-ink/85 font-medium leading-relaxed">
+          Bundles de jogos com curadoria especial, boas descobertas e preços que cabem no bolso.
+        </p>
+
+        <div class="pt-2 pb-3 flex flex-nowrap items-center gap-3 overflow-x-auto no-scrollbar">
+          <a href="#cardapio" class="btn-retro inline-flex items-center gap-1.5 bg-periwinkle text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-ink shadow-retro whitespace-nowrap shrink-0">
+            <span>Explorar o menu</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <button type="button" onclick="openBastidoresModal()" class="text-ink hover:underline underline-offset-4 font-bold text-xs sm:text-sm px-2 py-2 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer">
+            <span aria-hidden="true">🍳</span>
+            <span>Bastidores</span>
           </button>
         </div>
 
-        <span class="text-xs font-semibold text-espresso/80 bg-white/80 border border-espresso/30 rounded-lg px-2.5 py-1" data-i18n="contact_audience">
-          Para publishers, developers e artistas
+        <p id="sobre" class="text-xs text-ink/75 font-semibold pt-1 flex items-center gap-2">
+          <span class="pixel-sq-purple w-2.5 h-2.5 rounded-[2px] bg-periwinkle border border-ink inline-block shrink-0" aria-hidden="true"></span>
+          <span>Identidade visual em desenvolvimento, comissionada de artistas brasileiros.</span>
+        </p>
+      </div>
+
+      <!-- VITRINE + CARROSSEL + COMANDA #1 -->
+      <div class="lg:col-span-7 relative pt-3 pb-5 sm:px-4">
+        <!-- Selo de preço roxo -->
+        <div class="absolute -top-1 right-1 sm:right-0 z-20 rotate-3 bg-periwinkle text-white border-2 border-ink rounded-2xl px-4 py-2 shadow-retro text-center">
+          <span class="pixel-sq-green w-2.5 h-2.5 rounded-[2px] bg-kelly border border-ink absolute -top-1 -left-1" aria-hidden="true"></span>
+          <div class="font-display text-xs sm:text-sm font-bold uppercase leading-tight">R$ ??</div>
+          <div class="text-xs sm:text-sm font-extrabold text-white leading-tight">por R$60 (-??%)</div>
+        </div>
+
+        <div class="bg-cream border-[2.5px] border-ink rounded-3xl p-5 sm:p-7 shadow-retroLg relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3 mb-4 pr-24 sm:pr-28">
+            <span class="font-display text-xs font-bold uppercase tracking-wider text-ink/75 inline-flex items-center gap-2">
+              <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block"></span>
+              <span>Cardápio da Estreia • 6 Jogos</span>
+            </span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="prevSlideBtn" aria-label="Prato anterior" class="w-7 h-7 rounded-lg bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">←</button>
+              <button type="button" id="nextSlideBtn" aria-label="Próximo prato" class="w-7 h-7 rounded-lg bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">→</button>
+            </div>
+          </div>
+
+          <!-- Carrossel interativo de 6 pratos -->
+          <div id="dishCarousel" class="relative overflow-hidden rounded-2xl border-2 border-ink bg-surface my-2 select-none">
+            <div id="carouselTrack" class="flex transition-transform duration-300 ease-out"></div>
+            <div id="carouselDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-cream/95 border border-ink rounded-full px-2.5 py-1"></div>
+          </div>
+
+          <p class="mt-4 text-xs font-extrabold text-ink text-right sm:pl-44">
+            Chaves oficiais Steam
+          </p>
+        </div>
+
+        <!-- Cartão Comanda #1 -->
+        <div class="mt-3 sm:mt-0 sm:absolute sm:bottom-0 sm:left-0 z-20 bg-kelly text-white border-2 border-ink rounded-2xl px-4 py-3 shadow-retro min-w-[195px]">
+          <span class="pixel-sq-purple w-2.5 h-2.5 rounded-[2px] bg-periwinkle border border-ink absolute -top-1 -right-1" aria-hidden="true"></span>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-display text-xs font-bold text-white">Comanda #1</span>
+            <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-white border border-ink inline-block"></span>
+          </div>
+          <div class="font-display text-sm sm:text-base font-bold tracking-wider text-white">???</div>
+          <div class="text-[11px] text-white/95 font-semibold mt-0.5">Em breve</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t-2 border-ink/20" />
+
+    <!-- MENU DE PRATOS SECRETOS -->
+    <section id="cardapio" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Um menu cheio de surpresas</h2>
+          <p class="text-xs sm:text-sm text-ink/80 font-medium mt-1">Ainda estamos preparando nosso primeiro cardapio, mas fique ligado que vem grandes surpresas por ai</p>
+        </div>
+        <span class="font-display text-xs font-bold bg-kelly text-white border-2 border-ink rounded-xl px-3 py-1.5 shadow-retroSm inline-flex items-center gap-2">
+          <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block"></span>
+          <span>6 Pratos Secretos</span>
         </span>
       </div>
 
-      <!-- Bottom-Right Corner Label -->
-      <div class="font-medium tracking-wide text-espresso/85 ml-auto" data-i18n="bottom_right">
-        Em breve
+      <div id="dishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- BLOCO ESCURO CONTÍNUO: BASTIDORES + WAITLIST + RODAPÉ -->
+  <div class="w-full bg-[#181615] text-cream border-t-[2.5px] border-ink mt-6">
+
+    <!-- BASTIDORES -->
+    <section id="bastidores" class="max-w-6xl mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-6 space-y-4 text-left">
+        <span class="font-display text-[11px] font-bold bg-kelly text-white border-2 border-ink rounded-lg px-2.5 py-1 shadow-retroSm inline-flex items-center gap-1.5">
+          <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block"></span>
+          <span>Bastidores</span>
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl md:text-[2.25rem] font-bold text-cream tracking-tight leading-tight">Bastidores</h2>
+
+        <p class="text-sm sm:text-base text-cream/85 font-medium leading-relaxed">
+          Bundles de jogos com curadoria especial, boas descobertas e preços que cabem no bolso.
+        </p>
+
+        <div class="pt-2">
+          <button type="button" onclick="openBastidoresModal()" class="btn-retro inline-flex items-center gap-2 bg-periwinkle text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">
+            <span>Conhecer Bastidores</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </div>
+
+      <div class="lg:col-span-6">
+        <div role="button" tabindex="0" onclick="openBastidoresModal()" onkeydown="if(event.key==='Enter'||event.key===' ') openBastidoresModal();" class="dish-card relative bg-[#697335] text-cream border-[2.5px] border-cream/30 rounded-3xl p-8 sm:p-10 min-h-[250px] sm:min-h-[290px] flex flex-col items-center justify-center text-center cursor-pointer">
+          <span class="pixel-sq-purple w-3 h-3 rounded-[2px] bg-periwinkle border border-ink absolute top-4 left-4" aria-hidden="true"></span>
+          <span class="pixel-sq-green w-3 h-3 rounded-[2px] bg-kelly border border-ink absolute bottom-4 right-4" aria-hidden="true"></span>
+          <span class="font-display text-[11px] font-bold uppercase tracking-wider text-cream/90 mb-2">ED #01 • EM PREPARO</span>
+          <span class="font-display text-2xl sm:text-3xl font-bold text-cream tracking-tight">Capa</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-8">
+      <hr class="border-t border-dashed border-cream/20" />
     </div>
 
-    <div class="checker-green" aria-hidden="true"></div>
-  </footer>
+    <!-- WAITLIST -->
+    <section id="waitlist" class="max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-6 space-y-2 text-left">
+          <h2 class="text-2xl sm:text-3xl md:text-[2rem] font-bold text-cream tracking-tight leading-tight">Sua mesa está quase pronta.</h2>
+          <p class="text-sm sm:text-base text-cream/80 font-medium">Puxa uma cadeira e seja o primeiro na fila para a revelação do nosso menu misterioso.</p>
+        </div>
 
-  <!-- INTERACTIVE SCRIPT -->
+        <div class="lg:col-span-6">
+          <form id="waitlistForm" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <label for="emailInput" class="sr-only">E-mail</label>
+              <input id="emailInput" type="email" required placeholder="Seu melhor e-mail" class="flex-grow px-4 py-2.5 rounded-xl bg-cream border-2 border-ink text-ink placeholder:text-ink/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-periwinkle" />
+              <button type="submit" class="btn-retro shrink-0 bg-periwinkle text-white font-bold text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">Entrar na fila</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5" role="radiogroup" aria-label="Perfil de interesse">
+              <button type="button" id="chipPlayer" onclick="selectRole('player')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-kelly text-white transition-colors cursor-pointer">🎮 Quero receber novidades</button>
+              <button type="button" id="chipCreator" onclick="selectRole('creator')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer">✏️ Quero trabalhar com você</button>
+            </div>
+          </form>
+
+          <div id="waitlistSuccess" class="hidden animate-pop bg-cream text-ink border-2 border-ink rounded-2xl p-4 text-center space-y-2">
+            <div class="inline-flex items-center gap-2 bg-kelly text-white font-display text-xs font-bold px-3.5 py-1.5 rounded-lg border-2 border-ink shadow-retroSm">
+              <span>Lugar reservado na mesa!</span>
+            </div>
+            <p id="waitlistSuccessMsg" class="text-xs sm:text-sm text-ink/85 font-medium"></p>
+            <button type="button" onclick="resetWaitlistForm()" class="text-xs font-bold underline text-periwinkle hover:text-ink cursor-pointer">Cadastrar outro e-mail</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ + FAIXA QUADRICULADA VERDE -->
+    <footer id="rodape" class="w-full border-t border-cream/15 bg-[#181615] text-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-6 text-xs sm:text-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-display text-xs font-bold text-kelly uppercase tracking-wide inline-flex items-center gap-1.5">
+                <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle inline-block"></span>
+                <span>PIXEL BISTRO • CONTATO</span>
+              </span>
+              <span class="text-xs font-bold text-cream bg-white/10 border border-cream/20 rounded-lg px-2.5 py-1 whitespace-nowrap">Manda um oi pra gente!</span>
+            </div>
+            <p class="text-xs sm:text-sm text-cream/80 font-medium">Curadoria indie no Brasil • Keys oficiais para Steam</p>
+          </div>
+
+          <div class="inline-flex items-center bg-cream border-2 border-ink rounded-xl shadow-retroSm overflow-hidden self-start md:self-auto">
+            <span class="px-3 py-1.5 font-bold text-ink whitespace-nowrap">partners@pixelbistro.com.br</span>
+            <button type="button" id="copyEmailBtn" onclick="copyEmail()" class="px-3 py-1.5 bg-surface hover:bg-periwinkle hover:text-white border-l-2 border-ink font-display text-xs font-bold text-ink transition-colors cursor-pointer whitespace-nowrap">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-cream/10 text-xs text-cream/75 font-semibold">
+          <span class="font-display text-xs font-bold text-kelly inline-flex items-center gap-1.5">
+            <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly inline-block"></span>
+            <span>Em breve</span>
+          </span>
+          <span>© Pixel Bistro</span>
+        </div>
+      </div>
+
+      <div id="bottomCheckerStrip" class="checker-strip" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <!-- POPUP COMPACTO: CHAVES OFICIAIS STEAM (AO CLICAR NOS PRATOS) -->
+  <div id="steamModal" role="dialog" aria-modal="true" aria-labelledby="steamModalTitle" class="hidden fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-md bg-cream text-ink border-[2.5px] border-ink rounded-3xl p-6 shadow-retroLg space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="steamModalDishBadge" class="font-display text-[11px] font-bold bg-periwinkle text-white border-2 border-ink rounded-lg px-2.5 py-0.5 shadow-retroSm inline-block mb-1.5">Prato #01</span>
+          <h3 id="steamModalTitle" class="font-display text-xl font-bold text-ink">Chaves oficiais Steam</h3>
+        </div>
+        <button type="button" onclick="closeSteamModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-ink/85 font-medium leading-relaxed">
+        As chaves são oficiais da Steam e 100% seguras, recebidas diretamente dos próprios estúdios e distribuidoras — sem mercado cinza.
+      </p>
+
+      <div class="bg-surface border-2 border-ink rounded-2xl p-4 space-y-2 text-xs font-bold text-ink">
+        <div>✅ Chaves oficiais Steam e 100% seguras</div>
+        <div>🤝 Recebidas diretamente dos estúdios e distribuidoras</div>
+        <div>🛡️ Sem mercado cinza ou revenda paralela</div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closeSteamModal()" class="btn-retro px-4 py-2 rounded-xl bg-periwinkle text-white border-2 border-ink shadow-retroSm text-xs font-bold cursor-pointer">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP: BASTIDORES -->
+  <div id="bastidoresModal" role="dialog" aria-modal="true" aria-labelledby="bastidoresModalTitle" class="hidden fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-lg bg-cream text-ink border-[2.5px] border-ink rounded-3xl p-6 shadow-retroLg space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="font-display text-[11px] font-bold bg-kelly text-white border-2 border-ink rounded-lg px-2.5 py-0.5 shadow-retroSm inline-block mb-1.5">Bastidores</span>
+          <h3 id="bastidoresModalTitle" class="font-display text-xl sm:text-2xl font-bold text-ink">Bastidores</h3>
+        </div>
+        <button type="button" onclick="closeBastidoresModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-ink/85 font-medium leading-relaxed">
+        Bundles de jogos com curadoria especial, boas descobertas e preços que cabem no bolso.
+      </p>
+
+      <div class="bg-surface border-2 border-ink rounded-2xl p-4 space-y-2 text-xs font-bold text-ink">
+        <div>👨‍🍳 Curadoria manual de 6 jogos por edição</div>
+        <div>🎨 Artes originais comissionadas de artistas brasileiros</div>
+        <div>🔑 Keys oficiais para Steam direto com os criadores</div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeBastidoresModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-surface border-2 border-ink text-xs font-bold text-ink cursor-pointer">Fechar</button>
+        <a href="#waitlist" onclick="closeBastidoresModal()" class="btn-retro px-4 py-2 rounded-xl bg-periwinkle text-white border-2 border-ink shadow-retroSm text-xs font-bold">Entrar na fila</a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let currentLang = 'pt';
-    let selectedRole = 'player';
-    let isEmailCopied = false;
+    const dishes = [
+      { id: '01', label: 'Prato #01', emoji: '🍲', flavor: 'Sabor: ??', portion: 'Porção: ??' },
+      { id: '02', label: 'Prato #02', emoji: '🥐', flavor: 'Sabor: ??', portion: 'Porção: ??' },
+      { id: '03', label: 'Prato #03', emoji: '🍜', flavor: 'Sabor: ??', portion: 'Porção: ??' },
+      { id: '04', label: 'Prato #04', emoji: '🥧', flavor: 'Sabor: ??', portion: 'Porção: ??' },
+      { id: '05', label: 'Prato #05', emoji: '🍵', flavor: 'Sabor: ??', portion: 'Porção: ??' },
+      { id: '06', label: 'Prato #06', emoji: '🍰', flavor: 'Sabor: ??', portion: 'Porção: ??' }
+    ];
 
-    const translations = {
-      pt: {
-        top_badge: 'Saindo do forno',
-        note_part1: 'A identidade visual do Pixel Bistro contará com ',
-        note_bold: 'artes originais comissionadas de artistas brasileiros',
-        note_part2: ', criadas especialmente para o projeto.',
-        headline: 'Estamos preparando algo especial.',
-        subtitle: 'Uma nova maneira de descobrir grandes jogos está chegando ao Brasil.',
-        construction_banner: 'EM CONSTRUÇÃO!',
-        tagline: 'Grandes jogos merecem um lugar à mesa.',
-        waitlist_title: 'Quer acompanhar a inauguração?',
-        waitlist_subtitle: 'Receba novidades sobre nossa primeira edição.',
-        email_placeholder: 'Seu melhor e-mail',
-        btn_notify: 'Acompanhe de perto',
-        chip_player: '🎮 Quero receber novidades',
-        chip_creator: '✏️ Quero trabalhar com você',
-        stamp_title: 'Lugar reservado na mesa!',
-        confirm_player: 'Anotamos seu e-mail! Você receberá o convite assim que o primeiro cardápio abrir.',
-        confirm_creator: 'Recebemos seu contato! Vamos conversar sobre parcerias e projetos em breve.',
-        btn_another: 'Cadastrar outro e-mail',
-        btn_copy: 'Copiar',
-        btn_copied: 'Copiado!',
-        contact_audience: 'Para publishers, developers e artistas',
-        bottom_right: 'Em breve'
-      },
-      en: {
-        top_badge: 'Fresh out the oven',
-        note_part1: "Pixel Bistro's visual identity will feature ",
-        note_bold: 'original artwork commissioned from Brazilian artists',
-        note_part2: ', created specifically for the project.',
-        headline: "We're cooking up something special.",
-        subtitle: 'A new way to discover great indie games is coming to Brazil.',
-        construction_banner: 'UNDER CONSTRUCTION!',
-        tagline: 'Great games deserve a place at the table.',
-        waitlist_title: 'Want to follow the grand opening?',
-        waitlist_subtitle: 'Get updates about our inaugural edition.',
-        email_placeholder: 'Your best email',
-        btn_notify: 'Keep in touch',
-        chip_player: '🎮 I want updates',
-        chip_creator: '✏️ I want to work with you',
-        stamp_title: 'Seat reserved at the table!',
-        confirm_player: "You're on the list! We'll send your invite as soon as our inaugural menu opens.",
-        confirm_creator: "Got your email! We'll reach out soon to discuss potential partnerships.",
-        btn_another: 'Register another email',
-        btn_copy: 'Copy',
-        btn_copied: 'Copied!',
-        contact_audience: 'For publishers, developers & artists',
-        bottom_right: 'Coming soon'
-      }
-    };
+    let activeSlide = 0;
+    let roleChoice = 'player';
+    let touchStartX = 0;
 
-    // Logo Glitch Trigger (0.55s One-Shot)
-    const logoTrigger = document.getElementById('logoGlitchTrigger');
-    const logoTarget = document.getElementById('logoGlitchTarget');
-
-    logoTrigger.addEventListener('mouseenter', () => {
-      logoTarget.classList.remove('is-glitching');
-      void logoTarget.offsetWidth;
-      logoTarget.classList.add('is-glitching');
-    });
-
-    logoTarget.addEventListener('animationend', () => {
-      logoTarget.classList.remove('is-glitching');
-    });
-
-    function copyContactEmail() {
-      const email = 'partners@pixelbistro.com.br';
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+    /* Gera as faixas quadriculadas superior e inferior */
+    function renderCheckerStrips() {
       try {
-        document.execCommand('copy');
+        const configs = [
+          { id: 'topCheckerStrip', a: 'is-periwinkle', b: 'is-cream' },
+          { id: 'bottomCheckerStrip', a: 'is-kelly', b: 'is-dark' }
+        ];
+        const cellSize = 14;
+        const rows = 2;
+        const cols = Math.ceil((window.innerWidth || document.documentElement.clientWidth || 1200) / cellSize) + 2;
+
+        configs.forEach(({ id, a, b }) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const frag = document.createDocumentFragment();
+          for (let i = 0; i < cols * rows; i++) {
+            const c = Math.floor(i / rows);
+            const r = i % rows;
+            const cell = document.createElement('span');
+            cell.className = `checker-cell ${(c + r) % 2 === 0 ? a : b}`;
+            frag.appendChild(cell);
+          }
+          el.replaceChildren(frag);
+        });
       } catch (err) {
-        console.error('Copy failed', err);
+        console.error(err);
       }
-      document.body.removeChild(tempInput);
-
-      isEmailCopied = true;
-      const btn = document.getElementById('copyEmailBtn');
-      const label = document.getElementById('copyEmailLabel');
-      label.textContent = translations[currentLang].btn_copied;
-      btn.classList.remove('bg-cream', 'hover:bg-butter', 'text-espresso');
-      btn.classList.add('bg-kelly', 'text-white');
-
-      setTimeout(() => {
-        isEmailCopied = false;
-        label.textContent = translations[currentLang].btn_copy;
-        btn.classList.remove('bg-kelly', 'text-white');
-        btn.classList.add('bg-cream', 'hover:bg-butter', 'text-espresso');
-      }, 2000);
     }
 
-    function setRole(role) {
-      selectedRole = role;
-      const playerBtn = document.getElementById('rolePlayerBtn');
-      const creatorBtn = document.getElementById('roleCreatorBtn');
-      const inputPerfil = document.getElementById('inputPerfil');
-      const inputSubject = document.getElementById('inputSubject');
+    /* Renderiza carrossel e grade de 6 pratos secretos */
+    function renderMenuItems() {
+      const track = document.getElementById('carouselTrack');
+      const dots = document.getElementById('carouselDots');
+      const grid = document.getElementById('dishesGrid');
+
+      if (track) {
+        track.innerHTML = dishes.map((d) => `
+          <div role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="w-full shrink-0 aspect-[16/9] bg-surface hover:bg-periwinkle/10 transition-colors flex flex-col items-center justify-center p-5 text-center relative cursor-pointer">
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white border-2 border-ink font-display text-[11px] font-bold text-ink">${d.label}</span>
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-kelly border-2 border-ink font-display text-[10px] font-bold text-white">SECRETO</span>
+            <span class="text-4xl sm:text-5xl my-1" aria-hidden="true">${d.emoji}</span>
+            <span class="font-display text-base sm:text-lg font-bold tracking-wider text-ink mt-1">???</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-ink/75 mt-1">Arte do jogo em breve</span>
+          </div>
+        `).join('');
+      }
+
+      if (dots) {
+        dots.innerHTML = dishes.map((_, idx) => `
+          <button type="button" onclick="goToSlide(${idx})" aria-label="Ir para prato ${idx + 1}" class="h-2.5 rounded-full border border-ink cursor-pointer transition-all ${idx === 0 ? 'bg-periwinkle w-5' : 'bg-white w-2.5'}"></button>
+        `).join('');
+      }
+
+      if (grid) {
+        grid.innerHTML = dishes.map((d) => `
+          <article role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="dish-card bg-cream border-2 border-ink rounded-3xl p-6 shadow-retro flex flex-col justify-between min-h-[390px] text-left cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full border-2 border-ink bg-white font-display text-[11px] font-bold text-ink">${d.label}</span>
+              <span class="px-3 py-1 rounded-full border-2 border-ink bg-kelly font-display text-[11px] font-bold text-white">SECRETO</span>
+            </div>
+
+            <div class="my-8 flex flex-col items-center justify-center text-center px-2">
+              <div class="w-20 h-20 rounded-full bg-white text-ink border-2 border-ink shadow-retroSm flex items-center justify-center text-3xl mb-4" aria-hidden="true">
+                ${d.emoji}
+              </div>
+              <span class="font-display text-2xl font-bold tracking-widest text-ink">???</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-ink/15">
+              <span class="px-3 py-1 rounded-full border border-ink bg-surface text-xs font-bold text-ink">${d.flavor}</span>
+              <span class="px-3 py-1 rounded-full border border-ink bg-white text-xs font-bold text-ink">${d.portion}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function goToSlide(index) {
+      activeSlide = (index + dishes.length) % dishes.length;
+      const track = document.getElementById('carouselTrack');
+      const dotButtons = document.querySelectorAll('#carouselDots button');
+      if (track) track.style.transform = `translateX(-${activeSlide * 100}%)`;
+      dotButtons.forEach((btn, i) => {
+        if (i === activeSlide) {
+          btn.classList.remove('bg-white', 'w-2.5');
+          btn.classList.add('bg-periwinkle', 'w-5');
+        } else {
+          btn.classList.remove('bg-periwinkle', 'w-5');
+          btn.classList.add('bg-white', 'w-2.5');
+        }
+      });
+    }
+
+    /* Bloqueia navegação ou rolagem em itens inertes do topo mantendo hover */
+    function lockTopNavClicks() {
+      const nav = document.getElementById('topNav');
+      if (!nav) return;
+      nav.addEventListener('click', (e) => {
+        const target = e.target.closest('a, button, [data-inert]');
+        if (target && nav.contains(target)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
+    function openSteamModal(dishLabel) {
+      const badge = document.getElementById('steamModalDishBadge');
+      const modal = document.getElementById('steamModal');
+      if (badge && dishLabel) badge.textContent = dishLabel;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSteamModal() {
+      const modal = document.getElementById('steamModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openBastidoresModal() {
+      const modal = document.getElementById('bastidoresModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeBastidoresModal() {
+      const modal = document.getElementById('bastidoresModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function selectRole(role) {
+      roleChoice = role;
+      const player = document.getElementById('chipPlayer');
+      const creator = document.getElementById('chipCreator');
+      if (!player || !creator) return;
 
       if (role === 'player') {
-        playerBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-espresso text-paper transition-colors cursor-pointer';
-        creatorBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-white text-espresso hover:bg-cream transition-colors cursor-pointer';
-        
-        inputPerfil.value = 'Quero receber novidades (Player)';
-        inputSubject.value = 'Novo cadastro na Waitlist (Player) — Pixel Bistro';
+        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-kelly text-white transition-colors cursor-pointer';
+        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer';
       } else {
-        creatorBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-espresso text-paper transition-colors cursor-pointer';
-        playerBtn.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-espresso bg-white text-espresso hover:bg-cream transition-colors cursor-pointer';
-        
-        inputPerfil.value = 'Quero trabalhar com você (Creator/Studio)';
-        inputSubject.value = '🤝 Proposta de Parceria / Estúdio — Pixel Bistro';
+        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-periwinkle text-white transition-colors cursor-pointer';
+        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer';
       }
     }
 
-    function applyLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-
-      const ptBadge = document.getElementById('langPtBadge');
-      const enBadge = document.getElementById('langEnBadge');
-
-      if (lang === 'pt') {
-        ptBadge.className = 'px-2 py-0.5 rounded bg-espresso text-paper transition-colors';
-        enBadge.className = 'px-2 py-0.5 rounded text-espresso transition-colors';
-      } else {
-        enBadge.className = 'px-2 py-0.5 rounded bg-espresso text-paper transition-colors';
-        ptBadge.className = 'px-2 py-0.5 rounded text-espresso transition-colors';
-      }
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-          el.textContent = translations[lang][key];
-        }
-      });
-
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (translations[lang][key]) {
-          el.placeholder = translations[lang][key];
-        }
-      });
-
-      const confirmMsg = document.getElementById('confirmationMsg');
-      if (!document.getElementById('confirmationStamp').classList.contains('hidden')) {
-        confirmMsg.textContent = selectedRole === 'player'
-          ? translations[lang].confirm_player
-          : translations[lang].confirm_creator;
-      }
-
-      if (isEmailCopied) {
-        document.getElementById('copyEmailLabel').textContent = translations[lang].btn_copied;
-      }
-    }
-
-    document.getElementById('langToggleBtn').addEventListener('click', () => {
-      applyLanguage(currentLang === 'pt' ? 'en' : 'pt');
-    });
-
-    function showFormError(message) {
-      const errorBox = document.getElementById('formErrorBox');
-      errorBox.textContent = message;
-      errorBox.classList.remove('hidden');
-    }
-
-    document.getElementById('waitlistForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const form = this;
-      const submitBtn = document.getElementById('submitBtn');
-      const errorBox = document.getElementById('formErrorBox');
-      errorBox.classList.add('hidden');
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = currentLang === 'pt' ? 'Enviando...' : 'Sending...';
-
-      const formData = new FormData(form);
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      })
-      .then(async (response) => {
-        const json = await response.json();
-        const stamp = document.getElementById('confirmationStamp');
-        const msg = document.getElementById('confirmationMsg');
-
-        if (response.status == 200) {
-          msg.textContent = selectedRole === 'player'
-            ? translations[currentLang].confirm_player
-            : translations[currentLang].confirm_creator;
-
-          form.classList.add('hidden');
-          stamp.classList.remove('hidden');
-        } else {
-          showFormError(json.message || (currentLang === 'pt' ? "Ocorreu um erro ao enviar. Tente novamente." : "An error occurred. Please try again."));
-          submitBtn.disabled = false;
-          submitBtn.textContent = translations[currentLang].btn_notify;
-        }
-      })
-      .catch(error => {
-        console.error(error);
-        showFormError(currentLang === 'pt' ? "Erro de conexão. Verifique sua internet." : "Connection error. Check your internet.");
-        submitBtn.disabled = false;
-        submitBtn.textContent = translations[currentLang].btn_notify;
-      });
-    });
-
-    function resetWaitlist() {
+    function resetWaitlistForm() {
       const form = document.getElementById('waitlistForm');
-      form.reset();
-      form.classList.remove('hidden');
-      document.getElementById('confirmationStamp').classList.add('hidden');
-      document.getElementById('formErrorBox').classList.add('hidden');
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = false;
-      submitBtn.textContent = translations[currentLang].btn_notify;
-      setRole('player');
+      const success = document.getElementById('waitlistSuccess');
+      if (form) form.reset();
+      if (form) form.classList.remove('hidden');
+      if (success) success.classList.add('hidden');
+      selectRole('player');
     }
+
+    function copyEmail() {
+      const email = 'partners@pixelbistro.com.br';
+      const btn = document.getElementById('copyEmailBtn');
+      try {
+        const input = document.createElement('input');
+        input.value = email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      } catch (err) {
+        console.error(err);
+      }
+      if (btn) {
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1800);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckerStrips();
+      renderMenuItems();
+      lockTopNavClicks();
+
+      const carouselEl = document.getElementById('dishCarousel');
+      carouselEl?.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      carouselEl?.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          goToSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      document.getElementById('prevSlideBtn')?.addEventListener('click', () => goToSlide(activeSlide - 1));
+      document.getElementById('nextSlideBtn')?.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+      document.getElementById('waitlistForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const success = document.getElementById('waitlistSuccess');
+        const msg = document.getElementById('waitlistSuccessMsg');
+        if (msg) {
+          msg.textContent = roleChoice === 'player'
+            ? 'Anotamos seu e-mail! Você será avisado assim que o primeiro cardápio abrir.'
+            : 'Recebemos seu contato! Vamos conversar sobre parcerias e curadoria em breve.';
+        }
+        form.classList.add('hidden');
+        if (success) success.classList.remove('hidden');
+      });
+
+      document.getElementById('steamModal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeSteamModal();
+      });
+      document.getElementById('bastidoresModal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeBastidoresModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSteamModal();
+          closeBastidoresModal();
+        }
+      });
+
+      window.addEventListener('resize', renderCheckerStrips);
+    });
   </script>
 </body>
 </html>
