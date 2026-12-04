@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,28 +14,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script>
-    /* Configura a paleta de cores e fontes principais no Tailwind */
+    /* Configura a paleta de cores dark espresso & neon-bistro no Tailwind */
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            cream: '#f7f5ee',
-            paper: '#f7f5ee',
-            surface: '#efeae0',
-            ink: '#181615',
-            espresso: '#181615',
-            periwinkle: '#5e5ce6',
-            kelly: '#1c9945',
-            olive: '#697335'
+            espresso: '#12100f',
+            roasted: '#1a1715',
+            caramel: '#24201d',
+            latte: '#2f2925',
+            cream: '#f5f1e8',
+            mutedCream: '#b8b0a2',
+            periwinkle: '#6e6cf0',
+            periwinkleDeep: '#5856d6',
+            kelly: '#22b151',
+            olive: '#5c662e',
+            borderDark: '#36302b',
+            ink: '#090807'
           },
           fontFamily: {
             display: ['"Space Grotesk"', 'sans-serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif']
           },
           boxShadow: {
-            retro: '4px 4px 0px #181615',
-            retroSm: '2px 2px 0px #181615',
-            retroLg: '6px 6px 0px #181615'
+            retro: '4px 4px 0px #070606',
+            retroSm: '2px 2px 0px #070606',
+            retroLg: '6px 6px 0px #070606',
+            retroGlow: '4px 4px 0px #070606, 0 0 24px rgba(110, 108, 240, 0.14)'
           }
         }
       }
@@ -45,8 +51,8 @@
   <style>
     /* Estilos base e prevenção de rolagem horizontal */
     html, body {
-      background-color: #f7f5ee;
-      color: #181615;
+      background-color: #12100f;
+      color: #f5f1e8;
       font-family: 'Plus Jakarta Sans', sans-serif;
       max-width: 100%;
       overflow-x: hidden;
@@ -75,10 +81,10 @@
       flex: none;
     }
 
-    .checker-cell.is-periwinkle { background-color: #5e5ce6; }
-    .checker-cell.is-kelly { background-color: #1c9945; }
-    .checker-cell.is-cream { background-color: #f7f5ee; }
-    .checker-cell.is-dark { background-color: #181615; }
+    .checker-cell.is-periwinkle { background-color: #6e6cf0; }
+    .checker-cell.is-kelly { background-color: #22b151; }
+    .checker-cell.is-espresso { background-color: #12100f; }
+    .checker-cell.is-roasted { background-color: #1a1715; }
 
     /* Animação de glitch na logo e badge */
     @keyframes logoGlitch {
@@ -88,15 +94,15 @@
       }
       90% {
         transform: translate(-2px, 1px) skewX(-3deg);
-        text-shadow: 2px 0 #5e5ce6, -2px 0 #1c9945;
+        text-shadow: 2px 0 #6e6cf0, -2px 0 #22b151;
       }
       92% {
         transform: translate(2px, -1px) skewX(3deg);
-        text-shadow: -2px 0 #5e5ce6, 2px 0 #1c9945;
+        text-shadow: -2px 0 #6e6cf0, 2px 0 #22b151;
       }
       94% {
         transform: translate(-1px, -1px) skewX(0deg);
-        text-shadow: 1px 0 #1c9945, -1px 0 #5e5ce6;
+        text-shadow: 1px 0 #22b151, -1px 0 #6e6cf0;
       }
       96% {
         transform: translate(1px, 1px) skewX(0deg);
@@ -141,15 +147,15 @@
 
     /* Botões táteis com deslocamento rígido */
     .btn-retro {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
     .btn-retro:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #181615;
+      box-shadow: 6px 6px 0px #070606;
     }
     .btn-retro:active {
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px #181615;
+      box-shadow: 2px 2px 0px #070606;
     }
 
     /* Reatividade apenas no hover para itens inertes da barra superior */
@@ -157,26 +163,27 @@
       transition: transform 0.14s ease, color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .header-inert-link:hover {
-      color: #5e5ce6;
+      color: #8b89ff;
       transform: translateY(-1px);
     }
     .header-inert-badge:hover {
-      background-color: rgba(28, 153, 69, 0.24);
-      border-color: #1c9945;
+      background-color: rgba(34, 177, 81, 0.25);
+      border-color: #22b151;
       transform: translateY(-1px);
     }
     .header-inert-login:hover {
-      background-color: #1c9945;
+      background-color: #22b151;
       transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px #181615;
+      box-shadow: 4px 4px 0px #070606;
     }
 
     .dish-card {
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .dish-card:hover {
       transform: translateY(-4px);
-      box-shadow: 6px 6px 0px #181615;
+      box-shadow: 6px 6px 0px #070606;
+      border-color: #6e6cf0;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -191,14 +198,14 @@
     }
   </style>
 </head>
-<body class="bg-cream text-ink min-h-screen flex flex-col justify-between selection:bg-periwinkle selection:text-white">
+<body class="bg-espresso text-cream min-h-screen flex flex-col justify-between selection:bg-periwinkle selection:text-white">
 
   <!-- TOPO + NAVEGAÇÃO (REATIVA NO HOVER, SEM NAVEGAÇÃO/ROLAGEM) -->
   <header class="w-full">
     <div id="topCheckerStrip" class="checker-strip" aria-hidden="true"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-4">
-      <nav id="topNav" aria-label="Navegação superior" class="bg-cream border-2 border-ink rounded-2xl px-4 sm:px-5 py-2.5 shadow-retro flex items-center justify-between gap-4">
+      <nav id="topNav" aria-label="Navegação superior" class="bg-roasted border-2 border-borderDark rounded-2xl px-4 sm:px-5 py-2.5 shadow-retro flex items-center justify-between gap-4">
         <div class="flex items-center gap-5 lg:gap-7 min-w-0">
           <a href="#inicio" data-inert="true" tabindex="-1" class="header-inert header-inert-link inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 cursor-default">
             <span class="relative w-9 h-9 rounded-full bg-kelly text-white border-2 border-ink flex items-center justify-center shadow-retroSm shrink-0">
@@ -209,31 +216,31 @@
               </svg>
             </span>
             <span class="leading-none logo-glitch">
-              <span class="block font-display text-xs sm:text-sm font-bold tracking-tight uppercase">PIXEL</span>
-              <span class="block font-sans font-extrabold text-xs sm:text-sm tracking-tight -mt-0.5">Bistro</span>
+              <span class="block font-display text-xs sm:text-sm font-bold tracking-tight uppercase text-cream">PIXEL</span>
+              <span class="block font-sans font-extrabold text-xs sm:text-sm tracking-tight -mt-0.5 text-mutedCream">Bistro</span>
             </span>
           </a>
 
           <div class="hidden lg:flex items-center gap-5 shrink-0">
-            <a href="#inicio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink underline underline-offset-4 text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#inicio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-cream underline decoration-periwinkle decoration-2 underline-offset-4 text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>🏠</span><span>Início</span>
             </a>
-            <a href="#cardapio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#cardapio" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-mutedCream text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>🍽️</span><span>Cardápio</span>
             </a>
-            <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-mutedCream text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>📚</span><span>Biblioteca</span>
             </a>
-            <a href="#bastidores" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#bastidores" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-mutedCream text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>🍳</span><span>Bastidores</span>
             </a>
-            <a href="#sobre" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#sobre" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-mutedCream text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>📖</span><span>Sobre nós</span>
             </a>
-            <a href="#rodape" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-ink/80 text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
+            <a href="#rodape" data-inert="true" tabindex="-1" class="header-inert header-inert-link text-mutedCream text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default">
               <span>💬</span><span>Suporte</span>
             </a>
-            <span data-inert="true" class="header-inert header-inert-badge px-2.5 py-1 rounded-full bg-kelly/15 border border-ink text-ink text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default select-none">
+            <span data-inert="true" class="header-inert header-inert-badge px-2.5 py-1 rounded-full bg-kelly/15 border border-kelly/50 text-cream text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-default select-none">
               <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly border border-ink inline-block"></span>
               <span>Inauguração em breve</span>
             </span>
@@ -241,7 +248,7 @@
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link px-2 py-1 text-xs font-bold text-ink whitespace-nowrap shrink-0 cursor-default">Criar conta</a>
+          <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-link px-2 py-1 text-xs font-bold text-mutedCream whitespace-nowrap shrink-0 cursor-default">Criar conta</a>
           <a href="#waitlist" data-inert="true" tabindex="-1" class="header-inert header-inert-login px-3.5 py-1.5 rounded-xl bg-periwinkle text-white border-2 border-ink shadow-retroSm text-xs font-bold whitespace-nowrap shrink-0 cursor-default">Entrar</a>
         </div>
       </nav>
@@ -254,32 +261,32 @@
     <!-- HERO -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-2">
       <div class="lg:col-span-5 space-y-5 text-left">
-        <div class="inline-flex items-center gap-2 bg-white border-2 border-ink rounded-full px-3 py-1 shadow-retroSm whitespace-nowrap">
+        <div class="inline-flex items-center gap-2 bg-roasted border-2 border-borderDark rounded-full px-3 py-1 shadow-retroSm whitespace-nowrap">
           <span class="pixel-sq-green w-2.5 h-2.5 rounded-[2px] bg-kelly border border-ink inline-block"></span>
-          <span class="font-display text-[11px] font-bold uppercase tracking-wide logo-glitch">Saindo do forno</span>
+          <span class="font-display text-[11px] font-bold uppercase tracking-wide logo-glitch text-cream">Saindo do forno</span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-ink tracking-tight leading-[1.1]">
+        <h1 class="text-3xl sm:text-4xl md:text-[2.75rem] font-bold text-cream tracking-tight leading-[1.1]">
           Grandes jogos merecem um lugar à mesa.
         </h1>
 
-        <p class="text-sm sm:text-base text-ink/85 font-medium leading-relaxed">
+        <p class="text-sm sm:text-base text-mutedCream font-medium leading-relaxed">
           Bundles de jogos com curadoria especial, boas descobertas e preços que cabem no bolso.
         </p>
 
         <div class="pt-2 pb-3 flex flex-nowrap items-center gap-3 overflow-x-auto no-scrollbar">
-          <a href="#cardapio" class="btn-retro inline-flex items-center gap-1.5 bg-periwinkle text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-ink shadow-retro whitespace-nowrap shrink-0">
+          <a href="#cardapio" class="btn-retro inline-flex items-center gap-1.5 bg-periwinkle hover:bg-periwinkleDeep text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-ink shadow-retro whitespace-nowrap shrink-0">
             <span>Explorar o menu</span>
             <span aria-hidden="true">↓</span>
           </a>
 
-          <button type="button" onclick="openBastidoresModal()" class="text-ink hover:underline underline-offset-4 font-bold text-xs sm:text-sm px-2 py-2 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer">
+          <button type="button" onclick="openBastidoresModal()" class="text-cream hover:text-periwinkle hover:underline underline-offset-4 font-bold text-xs sm:text-sm px-2 py-2 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors">
             <span aria-hidden="true">🍳</span>
             <span>Bastidores</span>
           </button>
         </div>
 
-        <p id="sobre" class="text-xs text-ink/75 font-semibold pt-1 flex items-center gap-2">
+        <p id="sobre" class="text-xs text-mutedCream/90 font-semibold pt-1 flex items-center gap-2">
           <span class="pixel-sq-purple w-2.5 h-2.5 rounded-[2px] bg-periwinkle border border-ink inline-block shrink-0" aria-hidden="true"></span>
           <span>Identidade visual em desenvolvimento, comissionada de artistas brasileiros.</span>
         </p>
@@ -290,29 +297,29 @@
         <!-- Selo de preço roxo -->
         <div class="absolute -top-1 right-1 sm:right-0 z-20 rotate-3 bg-periwinkle text-white border-2 border-ink rounded-2xl px-4 py-2 shadow-retro text-center">
           <span class="pixel-sq-green w-2.5 h-2.5 rounded-[2px] bg-kelly border border-ink absolute -top-1 -left-1" aria-hidden="true"></span>
-          <div class="font-display text-xs sm:text-sm font-bold uppercase leading-tight">R$ ??</div>
+          <div class="font-display text-xs sm:text-sm font-bold uppercase leading-tight text-white/80">R$ ??</div>
           <div class="text-xs sm:text-sm font-extrabold text-white leading-tight">R$59,90</div>
         </div>
 
-        <div class="bg-cream border-[2.5px] border-ink rounded-3xl p-5 sm:p-7 shadow-retroLg relative overflow-hidden">
+        <div class="bg-roasted border-[2.5px] border-borderDark rounded-3xl p-5 sm:p-7 shadow-retroGlow relative overflow-hidden">
           <div class="flex items-center justify-between gap-3 mb-4 pr-24 sm:pr-28">
-            <span class="font-display text-xs font-bold uppercase tracking-wider text-ink/75 inline-flex items-center gap-2">
+            <span class="font-display text-xs font-bold uppercase tracking-wider text-mutedCream inline-flex items-center gap-2">
               <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block"></span>
               <span>Cardápio da Estreia • 6 Jogos</span>
             </span>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" id="prevSlideBtn" aria-label="Prato anterior" class="w-7 h-7 rounded-lg bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">←</button>
-              <button type="button" id="nextSlideBtn" aria-label="Próximo prato" class="w-7 h-7 rounded-lg bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">→</button>
+              <button type="button" id="prevSlideBtn" aria-label="Prato anterior" class="w-7 h-7 rounded-lg bg-caramel text-cream hover:bg-periwinkle hover:text-white border-2 border-borderDark shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">←</button>
+              <button type="button" id="nextSlideBtn" aria-label="Próximo prato" class="w-7 h-7 rounded-lg bg-caramel text-cream hover:bg-periwinkle hover:text-white border-2 border-borderDark shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">→</button>
             </div>
           </div>
 
           <!-- Carrossel interativo de 6 pratos -->
-          <div id="dishCarousel" class="relative overflow-hidden rounded-2xl border-2 border-ink bg-surface my-2 select-none">
+          <div id="dishCarousel" class="relative overflow-hidden rounded-2xl border-2 border-borderDark bg-caramel my-2 select-none">
             <div id="carouselTrack" class="flex transition-transform duration-300 ease-out"></div>
-            <div id="carouselDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-cream/95 border border-ink rounded-full px-2.5 py-1"></div>
+            <div id="carouselDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-espresso/90 backdrop-blur-sm border border-borderDark rounded-full px-2.5 py-1"></div>
           </div>
 
-          <p class="mt-4 text-xs font-extrabold text-ink text-right sm:pl-44">
+          <p class="mt-4 text-xs font-extrabold text-mutedCream text-right sm:pl-44">
             Chaves oficiais Steam
           </p>
         </div>
@@ -322,7 +329,7 @@
           <span class="pixel-sq-purple w-2.5 h-2.5 rounded-[2px] bg-periwinkle border border-ink absolute -top-1 -right-1" aria-hidden="true"></span>
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="font-display text-xs font-bold text-white">Comanda #1</span>
-            <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-white border border-ink inline-block"></span>
+            <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-cream border border-ink inline-block"></span>
           </div>
           <div class="font-display text-sm sm:text-base font-bold tracking-wider text-white">???</div>
           <div class="text-[11px] text-white/95 font-semibold mt-0.5">Em breve</div>
@@ -330,14 +337,14 @@
       </div>
     </section>
 
-    <hr class="border-t-2 border-ink/20" />
+    <hr class="border-t-2 border-borderDark" />
 
     <!-- MENU DE PRATOS SECRETOS -->
     <section id="cardapio" class="space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Um menu cheio de surpresas</h2>
-          <p class="text-xs sm:text-sm text-ink/80 font-medium mt-1">Estamos preparando nosso primeiro cardápio! Ainda não está na mesa, mas vem muita coisa boa por aí.</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-cream tracking-tight">Um menu cheio de surpresas</h2>
+          <p class="text-xs sm:text-sm text-mutedCream font-medium mt-1">Estamos preparando nosso primeiro cardápio! Ainda não está na mesa, mas vem muita coisa boa por aí.</p>
         </div>
         <span class="font-display text-xs font-bold bg-kelly text-white border-2 border-ink rounded-xl px-3 py-1.5 shadow-retroSm inline-flex items-center gap-2">
           <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle border border-ink inline-block"></span>
@@ -351,7 +358,7 @@
   </main>
 
   <!-- BLOCO ESCURO CONTÍNUO: BASTIDORES + WAITLIST + RODAPÉ -->
-  <div class="w-full bg-[#181615] text-cream border-t-[2.5px] border-ink mt-6">
+  <div class="w-full bg-roasted text-cream border-t-2 border-borderDark mt-6">
 
     <!-- BASTIDORES -->
     <section id="bastidores" class="max-w-6xl mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -363,12 +370,12 @@
 
         <h2 class="text-2xl sm:text-3xl md:text-[2.25rem] font-bold text-cream tracking-tight leading-tight">Bastidores</h2>
 
-        <p class="text-sm sm:text-base text-cream/85 font-medium leading-relaxed">
+        <p class="text-sm sm:text-base text-mutedCream font-medium leading-relaxed">
           Conheça as histórias, inspirações e pessoas por trás dos jogos do nosso cardápio. Venha conhecer os segredos da cozinha.
         </p>
 
         <div class="pt-2">
-          <button type="button" onclick="openBastidoresModal()" class="btn-retro inline-flex items-center gap-2 bg-periwinkle text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">
+          <button type="button" onclick="openBastidoresModal()" class="btn-retro inline-flex items-center gap-2 bg-periwinkle hover:bg-periwinkleDeep text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">
             <span>Explorar os bastidores</span>
             <span aria-hidden="true">↗</span>
           </button>
@@ -376,7 +383,7 @@
       </div>
 
       <div class="lg:col-span-6">
-        <div role="button" tabindex="0" onclick="openBastidoresModal()" onkeydown="if(event.key==='Enter'||event.key===' ') openBastidoresModal();" class="dish-card relative bg-[#697335] text-cream border-[2.5px] border-cream/30 rounded-3xl p-8 sm:p-10 min-h-[250px] sm:min-h-[290px] flex flex-col items-center justify-center text-center cursor-pointer">
+        <div role="button" tabindex="0" onclick="openBastidoresModal()" onkeydown="if(event.key==='Enter'||event.key===' ') openBastidoresModal();" class="dish-card relative bg-olive text-cream border-2 border-borderDark rounded-3xl p-8 sm:p-10 min-h-[250px] sm:min-h-[290px] flex flex-col items-center justify-center text-center cursor-pointer shadow-retro">
           <span class="pixel-sq-purple w-3 h-3 rounded-[2px] bg-periwinkle border border-ink absolute top-4 left-4" aria-hidden="true"></span>
           <span class="pixel-sq-green w-3 h-3 rounded-[2px] bg-kelly border border-ink absolute bottom-4 right-4" aria-hidden="true"></span>
           <span class="font-display text-[11px] font-bold uppercase tracking-wider text-cream/90 mb-2">ED #01 • EM PREPARO</span>
@@ -386,7 +393,7 @@
     </section>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <hr class="border-t border-dashed border-cream/20" />
+      <hr class="border-t border-dashed border-borderDark" />
     </div>
 
     <!-- WAITLIST -->
@@ -394,35 +401,35 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div class="lg:col-span-6 space-y-2 text-left">
           <h2 class="text-2xl sm:text-3xl md:text-[2rem] font-bold text-cream tracking-tight leading-tight">Sua mesa está quase pronta.</h2>
-          <p class="text-sm sm:text-base text-cream/80 font-medium">Puxa uma cadeira e seja o primeiro na fila para a revelação do nosso menu misterioso.</p>
+          <p class="text-sm sm:text-base text-mutedCream font-medium">Puxa uma cadeira e seja o primeiro na fila para a revelação do nosso menu misterioso.</p>
         </div>
 
         <div class="lg:col-span-6">
           <form id="waitlistForm" class="space-y-3">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <label for="emailInput" class="sr-only">E-mail</label>
-              <input id="emailInput" type="email" required placeholder="Seu melhor e-mail" class="flex-grow px-4 py-2.5 rounded-xl bg-cream border-2 border-ink text-ink placeholder:text-ink/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-periwinkle" />
-              <button type="submit" class="btn-retro shrink-0 bg-periwinkle text-white font-bold text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">Entrar na fila</button>
+              <input id="emailInput" type="email" required placeholder="Seu melhor e-mail" class="flex-grow px-4 py-2.5 rounded-xl bg-caramel border-2 border-borderDark text-cream placeholder:text-mutedCream/55 text-sm font-medium focus:outline-none focus:border-periwinkle focus:ring-2 focus:ring-periwinkle/30" />
+              <button type="submit" class="btn-retro shrink-0 bg-periwinkle hover:bg-periwinkleDeep text-white font-bold text-sm px-5 py-2.5 rounded-xl border-2 border-ink shadow-retroSm cursor-pointer">Entrar na fila</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-0.5" role="radiogroup" aria-label="Perfil de interesse">
-              <button type="button" id="chipPlayer" onclick="selectRole('player')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-kelly text-white transition-colors cursor-pointer">🎮 Quero receber novidades</button>
-              <button type="button" id="chipCreator" onclick="selectRole('creator')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer">✏️ Quero trabalhar com você</button>
+              <button type="button" id="chipPlayer" onclick="selectRole('player')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-ink bg-kelly text-white shadow-retroSm transition-colors cursor-pointer">🎮 Quero receber novidades</button>
+              <button type="button" id="chipCreator" onclick="selectRole('creator')" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-borderDark bg-caramel text-mutedCream hover:text-cream hover:border-periwinkle transition-colors cursor-pointer">✏️ Quero trabalhar com você</button>
             </div>
           </form>
 
-          <div id="waitlistSuccess" class="hidden animate-pop bg-cream text-ink border-2 border-ink rounded-2xl p-4 text-center space-y-2">
+          <div id="waitlistSuccess" class="hidden animate-pop bg-caramel text-cream border-2 border-borderDark rounded-2xl p-4 text-center space-y-2 shadow-retro">
             <div class="inline-flex items-center gap-2 bg-kelly text-white font-display text-xs font-bold px-3.5 py-1.5 rounded-lg border-2 border-ink shadow-retroSm">
               <span>Lugar reservado na mesa!</span>
             </div>
-            <p id="waitlistSuccessMsg" class="text-xs sm:text-sm text-ink/85 font-medium"></p>
-            <button type="button" onclick="resetWaitlistForm()" class="text-xs font-bold underline text-periwinkle hover:text-ink cursor-pointer">Cadastrar outro e-mail</button>
+            <p id="waitlistSuccessMsg" class="text-xs sm:text-sm text-mutedCream font-medium"></p>
+            <button type="button" onclick="resetWaitlistForm()" class="text-xs font-bold underline text-periwinkle hover:text-cream cursor-pointer">Cadastrar outro e-mail</button>
           </div>
         </div>
       </div>
 
       <!-- Botões funcionais de Pitch Deck posicionados abaixo do módulo de e-mail -->
-      <div class="mt-8 pt-6 border-t border-cream/15 flex flex-wrap items-center gap-3">
+      <div class="mt-8 pt-6 border-t border-borderDark flex flex-wrap items-center gap-3">
         <a
           href="https://pixelbistro.com.br/pitch-deck-ptbr.pdf"
           target="_blank"
@@ -438,7 +445,7 @@
           href="https://pixelbistro.com.br/pitch-deck-eng.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-retro inline-flex items-center gap-2 bg-periwinkle text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-ink shadow-retroSm whitespace-nowrap"
+          class="btn-retro inline-flex items-center gap-2 bg-periwinkle hover:bg-periwinkleDeep text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-ink shadow-retroSm whitespace-nowrap"
         >
           <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly border border-ink inline-block" aria-hidden="true"></span>
           <span>Pitch Deck ENG</span>
@@ -448,7 +455,7 @@
     </section>
 
     <!-- RODAPÉ + FAIXA QUADRICULADA VERDE -->
-    <footer id="rodape" class="w-full border-t border-cream/15 bg-[#181615] text-cream">
+    <footer id="rodape" class="w-full border-t border-borderDark bg-espresso text-cream">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-6 text-xs sm:text-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1.5">
@@ -457,20 +464,20 @@
                 <span class="pixel-sq-purple w-2 h-2 rounded-[2px] bg-periwinkle inline-block"></span>
                 <span>PIXEL BISTRO • CONTATO</span>
               </span>
-              <span class="text-xs font-bold text-cream bg-white/10 border border-cream/20 rounded-lg px-2.5 py-1 whitespace-nowrap">Manda um oi pra gente!</span>
+              <span class="text-xs font-bold text-cream bg-caramel border border-borderDark rounded-lg px-2.5 py-1 whitespace-nowrap">Manda um oi pra gente!</span>
             </div>
-            <p class="text-xs sm:text-sm text-cream/80 font-medium">Curadoria indie no Brasil • Keys oficiais para Steam</p>
+            <p class="text-xs sm:text-sm text-mutedCream font-medium">Curadoria indie no Brasil • Keys oficiais para Steam</p>
           </div>
 
-          <div class="inline-flex items-center bg-cream border-2 border-ink rounded-xl shadow-retroSm overflow-hidden self-start md:self-auto">
-            <span class="px-3 py-1.5 font-bold text-ink whitespace-nowrap">partners@pixelbistro.com.br</span>
-            <button type="button" id="copyEmailBtn" onclick="copyEmail()" class="px-3 py-1.5 bg-surface hover:bg-periwinkle hover:text-white border-l-2 border-ink font-display text-xs font-bold text-ink transition-colors cursor-pointer whitespace-nowrap">
+          <div class="inline-flex items-center bg-caramel border-2 border-borderDark rounded-xl shadow-retroSm overflow-hidden self-start md:self-auto">
+            <span class="px-3 py-1.5 font-bold text-cream whitespace-nowrap">partners@pixelbistro.com.br</span>
+            <button type="button" id="copyEmailBtn" onclick="copyEmail()" class="px-3 py-1.5 bg-latte hover:bg-periwinkle hover:text-white border-l-2 border-borderDark font-display text-xs font-bold text-cream transition-colors cursor-pointer whitespace-nowrap">
               Copiar
             </button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t border-cream/10 text-xs text-cream/75 font-semibold">
+        <div class="flex items-center justify-between pt-2 border-t border-borderDark text-xs text-mutedCream font-semibold">
           <span class="font-display text-xs font-bold text-kelly inline-flex items-center gap-1.5">
             <span class="pixel-sq-green w-2 h-2 rounded-[2px] bg-kelly inline-block"></span>
             <span>Em breve</span>
@@ -484,21 +491,21 @@
   </div>
 
   <!-- POPUP COMPACTO: CHAVES OFICIAIS STEAM (AO CLICAR NOS PRATOS) -->
-  <div id="steamModal" role="dialog" aria-modal="true" aria-labelledby="steamModalTitle" class="hidden fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
-    <div class="animate-pop w-full max-w-md bg-cream text-ink border-[2.5px] border-ink rounded-3xl p-6 shadow-retroLg space-y-4">
+  <div id="steamModal" role="dialog" aria-modal="true" aria-labelledby="steamModalTitle" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-md bg-roasted text-cream border-2 border-borderDark rounded-3xl p-6 shadow-retroLg space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span id="steamModalDishBadge" class="font-display text-[11px] font-bold bg-periwinkle text-white border-2 border-ink rounded-lg px-2.5 py-0.5 shadow-retroSm inline-block mb-1.5">Prato #01</span>
-          <h3 id="steamModalTitle" class="font-display text-xl font-bold text-ink">Chaves oficiais Steam</h3>
+          <h3 id="steamModalTitle" class="font-display text-xl font-bold text-cream">Chaves oficiais Steam</h3>
         </div>
-        <button type="button" onclick="closeSteamModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+        <button type="button" onclick="closeSteamModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-caramel text-cream hover:bg-periwinkle hover:text-white border-2 border-borderDark shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">✕</button>
       </div>
 
-      <p class="text-xs sm:text-sm text-ink/85 font-medium leading-relaxed">
+      <p class="text-xs sm:text-sm text-mutedCream font-medium leading-relaxed">
         As chaves são oficiais da Steam e 100% seguras, recebidas diretamente dos próprios estúdios e distribuidoras — sem mercado cinza.
       </p>
 
-      <div class="bg-surface border-2 border-ink rounded-2xl p-4 space-y-2 text-xs font-bold text-ink">
+      <div class="bg-caramel border-2 border-borderDark rounded-2xl p-4 space-y-2 text-xs font-bold text-cream">
         <div>✅ Chaves oficiais Steam e 100% seguras</div>
         <div>🤝 Recebidas diretamente dos estúdios e distribuidoras</div>
         <div>🛡️ Sem mercado cinza ou revenda paralela</div>
@@ -511,28 +518,28 @@
   </div>
 
   <!-- POPUP: BASTIDORES -->
-  <div id="bastidoresModal" role="dialog" aria-modal="true" aria-labelledby="bastidoresModalTitle" class="hidden fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-4">
-    <div class="animate-pop w-full max-w-lg bg-cream text-ink border-[2.5px] border-ink rounded-3xl p-6 shadow-retroLg space-y-4">
+  <div id="bastidoresModal" role="dialog" aria-modal="true" aria-labelledby="bastidoresModalTitle" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-pop w-full max-w-lg bg-roasted text-cream border-2 border-borderDark rounded-3xl p-6 shadow-retroLg space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="font-display text-[11px] font-bold bg-kelly text-white border-2 border-ink rounded-lg px-2.5 py-0.5 shadow-retroSm inline-block mb-1.5">Bastidores</span>
-          <h3 id="bastidoresModalTitle" class="font-display text-xl sm:text-2xl font-bold text-ink">Bastidores</h3>
+          <h3 id="bastidoresModalTitle" class="font-display text-xl sm:text-2xl font-bold text-cream">Bastidores</h3>
         </div>
-        <button type="button" onclick="closeBastidoresModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-surface hover:bg-periwinkle hover:text-white border-2 border-ink shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+        <button type="button" onclick="closeBastidoresModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-caramel text-cream hover:bg-periwinkle hover:text-white border-2 border-borderDark shadow-retroSm font-bold text-xs flex items-center justify-center cursor-pointer transition-colors">✕</button>
       </div>
 
-      <p class="text-xs sm:text-sm text-ink/85 font-medium leading-relaxed">
+      <p class="text-xs sm:text-sm text-mutedCream font-medium leading-relaxed">
         Bundles de jogos com curadoria especial, boas descobertas e preços que cabem no bolso.
       </p>
 
-      <div class="bg-surface border-2 border-ink rounded-2xl p-4 space-y-2 text-xs font-bold text-ink">
+      <div class="bg-caramel border-2 border-borderDark rounded-2xl p-4 space-y-2 text-xs font-bold text-cream">
         <div>👨‍🍳 Curadoria manual de 6 jogos por edição</div>
         <div>🎨 Artes originais comissionadas de artistas brasileiros</div>
         <div>🔑 Keys oficiais para Steam direto com os criadores</div>
       </div>
 
       <div class="flex items-center justify-end gap-2.5 pt-1">
-        <button type="button" onclick="closeBastidoresModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-surface border-2 border-ink text-xs font-bold text-ink cursor-pointer">Fechar</button>
+        <button type="button" onclick="closeBastidoresModal()" class="px-4 py-2 rounded-xl bg-caramel hover:bg-latte border-2 border-borderDark text-xs font-bold text-cream cursor-pointer transition-colors">Fechar</button>
         <a href="#waitlist" onclick="closeBastidoresModal()" class="btn-retro px-4 py-2 rounded-xl bg-periwinkle text-white border-2 border-ink shadow-retroSm text-xs font-bold">Entrar na fila</a>
       </div>
     </div>
@@ -556,8 +563,8 @@
     function renderCheckerStrips() {
       try {
         const configs = [
-          { id: 'topCheckerStrip', a: 'is-periwinkle', b: 'is-cream' },
-          { id: 'bottomCheckerStrip', a: 'is-kelly', b: 'is-dark' }
+          { id: 'topCheckerStrip', a: 'is-periwinkle', b: 'is-espresso' },
+          { id: 'bottomCheckerStrip', a: 'is-kelly', b: 'is-espresso' }
         ];
         const cellSize = 14;
         const rows = 2;
@@ -589,40 +596,40 @@
 
       if (track) {
         track.innerHTML = dishes.map((d) => `
-          <div role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="w-full shrink-0 aspect-[16/9] bg-surface hover:bg-periwinkle/10 transition-colors flex flex-col items-center justify-center p-5 text-center relative cursor-pointer">
-            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white border-2 border-ink font-display text-[11px] font-bold text-ink">${d.label}</span>
+          <div role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="w-full shrink-0 aspect-[16/9] bg-caramel hover:bg-periwinkle/15 transition-colors flex flex-col items-center justify-center p-5 text-center relative cursor-pointer">
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-espresso border border-borderDark font-display text-[11px] font-bold text-cream">${d.label}</span>
             <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-kelly border-2 border-ink font-display text-[10px] font-bold text-white">SECRETO</span>
             <span class="text-4xl sm:text-5xl my-1" aria-hidden="true">${d.emoji}</span>
-            <span class="font-display text-base sm:text-lg font-bold tracking-wider text-ink mt-1">???</span>
-            <span class="text-[11px] sm:text-xs font-semibold text-ink/75 mt-1">Arte do jogo em breve</span>
+            <span class="font-display text-base sm:text-lg font-bold tracking-wider text-cream mt-1">???</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-mutedCream mt-1">Arte do jogo em breve</span>
           </div>
         `).join('');
       }
 
       if (dots) {
         dots.innerHTML = dishes.map((_, idx) => `
-          <button type="button" onclick="goToSlide(${idx})" aria-label="Ir para prato ${idx + 1}" class="h-2.5 rounded-full border border-ink cursor-pointer transition-all ${idx === 0 ? 'bg-periwinkle w-5' : 'bg-white w-2.5'}"></button>
+          <button type="button" onclick="goToSlide(${idx})" aria-label="Ir para prato ${idx + 1}" class="h-2.5 rounded-full border border-ink cursor-pointer transition-all ${idx === 0 ? 'bg-periwinkle w-5' : 'bg-latte w-2.5'}"></button>
         `).join('');
       }
 
       if (grid) {
         grid.innerHTML = dishes.map((d) => `
-          <article role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="dish-card bg-cream border-2 border-ink rounded-3xl p-6 shadow-retro flex flex-col justify-between min-h-[390px] text-left cursor-pointer">
+          <article role="button" tabindex="0" onclick="openSteamModal('${d.label}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSteamModal('${d.label}');" class="dish-card bg-roasted border-2 border-borderDark rounded-3xl p-6 shadow-retro flex flex-col justify-between min-h-[390px] text-left cursor-pointer">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full border-2 border-ink bg-white font-display text-[11px] font-bold text-ink">${d.label}</span>
+              <span class="px-3 py-1 rounded-full border border-borderDark bg-espresso font-display text-[11px] font-bold text-cream">${d.label}</span>
               <span class="px-3 py-1 rounded-full border-2 border-ink bg-kelly font-display text-[11px] font-bold text-white">SECRETO</span>
             </div>
 
             <div class="my-8 flex flex-col items-center justify-center text-center px-2">
-              <div class="w-20 h-20 rounded-full bg-white text-ink border-2 border-ink shadow-retroSm flex items-center justify-center text-3xl mb-4" aria-hidden="true">
+              <div class="w-20 h-20 rounded-full bg-caramel text-cream border-2 border-borderDark shadow-retroSm flex items-center justify-center text-3xl mb-4" aria-hidden="true">
                 ${d.emoji}
               </div>
-              <span class="font-display text-2xl font-bold tracking-widest text-ink">???</span>
+              <span class="font-display text-2xl font-bold tracking-widest text-cream">???</span>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-ink/15">
-              <span class="px-3 py-1 rounded-full border border-ink bg-surface text-xs font-bold text-ink">${d.flavor}</span>
-              <span class="px-3 py-1 rounded-full border border-ink bg-white text-xs font-bold text-ink">${d.portion}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borderDark">
+              <span class="px-3 py-1 rounded-full border border-borderDark bg-caramel text-xs font-bold text-mutedCream">${d.flavor}</span>
+              <span class="px-3 py-1 rounded-full border border-borderDark bg-espresso text-xs font-bold text-cream">${d.portion}</span>
             </div>
           </article>
         `).join('');
@@ -636,11 +643,11 @@
       if (track) track.style.transform = `translateX(-${activeSlide * 100}%)`;
       dotButtons.forEach((btn, i) => {
         if (i === activeSlide) {
-          btn.classList.remove('bg-white', 'w-2.5');
+          btn.classList.remove('bg-latte', 'w-2.5');
           btn.classList.add('bg-periwinkle', 'w-5');
         } else {
           btn.classList.remove('bg-periwinkle', 'w-5');
-          btn.classList.add('bg-white', 'w-2.5');
+          btn.classList.add('bg-latte', 'w-2.5');
         }
       });
     }
@@ -687,11 +694,11 @@
       if (!player || !creator) return;
 
       if (role === 'player') {
-        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-kelly text-white transition-colors cursor-pointer';
-        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer';
+        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-ink bg-kelly text-white shadow-retroSm transition-colors cursor-pointer';
+        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-borderDark bg-caramel text-mutedCream hover:text-cream hover:border-periwinkle transition-colors cursor-pointer';
       } else {
-        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream bg-periwinkle text-white transition-colors cursor-pointer';
-        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-cream/30 bg-[#23201e] text-cream hover:border-cream transition-colors cursor-pointer';
+        creator.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-ink bg-periwinkle text-white shadow-retroSm transition-colors cursor-pointer';
+        player.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 border-borderDark bg-caramel text-mutedCream hover:text-cream hover:border-kelly transition-colors cursor-pointer';
       }
     }
 
